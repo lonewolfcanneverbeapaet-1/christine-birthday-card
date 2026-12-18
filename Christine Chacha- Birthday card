@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, Madam Christine Chacha</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --teal-deep: #0f5c6e;
+      --teal-bright: #1b8a9e;
+      --amber-warm: #e59a24;
+      --amber-soft: #fdecc8;
+      --coral-accent: #e06d53;
+      --paper: #fffdf9;
+      --paper-tint: #f4f9fa;
+      --ink: #16262e;
+      --ink-muted: #4b616c;
+      --line: rgba(15, 92, 110, 0.16);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 12% 15%, rgba(229, 154, 36, 0.22), transparent 42%),
+        radial-gradient(circle at 88% 85%, rgba(27, 138, 158, 0.22), transparent 45%),
+        linear-gradient(160deg, #eef7f8 0%, #fbf6ec 55%, #e8f3f5 100%);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--ink);
+      padding: 22px;
+      overflow-x: hidden;
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    .stage {
+      width: 100%;
+      max-width: 680px;
+      position: relative;
+    }
+
+    /* Sealed Envelope Cover (Bright & Natural) */
+    .envelope-cover {
+      background: linear-gradient(145deg, #ffffff 0%, var(--paper-tint) 100%);
+      border: 2px solid var(--teal-bright);
+      border-radius: 20px;
+      padding: 54px 32px;
+      text-align: center;
+      box-shadow: 0 22px 48px rgba(15, 92, 110, 0.14);
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease, box-shadow 0.35s ease;
+    }
+
+    .envelope-cover:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 28px 56px rgba(15, 92, 110, 0.2);
+    }
+
+    .envelope-cover::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border: 1.5px dashed rgba(229, 154, 36, 0.55);
+      border-radius: 14px;
+      pointer-events: none;
+    }
+
+    .wax-seal {
+      width: 82px;
+      height: 82px;
+      margin: 0 auto 22px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--amber-warm), var(--coral-accent));
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+      letter-spacing: 0.5px;
+      box-shadow: 0 10px 22px rgba(224, 109, 83, 0.28);
+      animation: gentleFloat 2.8s ease-in-out infinite;
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .cover-kicker {
+      color: var(--teal-deep);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .cover-title {
+      font-family: 'Fraunces', serif;
+      font-size: 1.85rem;
+      line-height: 1.28;
+      color: var(--ink);
+      margin-bottom: 24px;
+    }
+
+    .tap-btn {
+      display: inline-block;
+      padding: 12px 30px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--teal-deep), var(--teal-bright));
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.94rem;
+      box-shadow: 0 8px 20px rgba(15, 92, 110, 0.24);
+    }
+
+    /* Opened Card */
+    .card-reveal {
+      display: none;
+      background: var(--paper);
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1.5px solid var(--line);
+      box-shadow: 0 24px 56px rgba(15, 92, 110, 0.16);
+      opacity: 0;
+      transform: scale(0.94) translateY(18px);
+      transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .card-reveal.open {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+
+    .card-header {
+      background: linear-gradient(125deg, var(--teal-deep) 0%, var(--teal-bright) 68%, var(--amber-warm) 135%);
+      color: #ffffff;
+      padding: 34px 32px 28px;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .card-header h1 {
+      font-family: 'Fraunces', serif;
+      font-size: 2rem;
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    .card-header .role {
+      font-size: 0.94rem;
+      color: var(--amber-soft);
+      font-weight: 500;
+    }
+
+    .card-body {
+      padding: 32px 34px 34px;
+      line-height: 1.78;
+      font-size: 1rem;
+    }
+
+    .card-body p { margin-bottom: 16px; }
+
+    .note-box {
+      background: var(--paper-tint);
+      border-left: 4px solid var(--amber-warm);
+      padding: 14px 18px;
+      border-radius: 0 12px 12px 0;
+      margin: 20px 0 24px;
+      color: var(--teal-deep);
+      font-weight: 500;
+    }
+
+    .gallery-heading {
+      font-family: 'Fraunces', serif;
+      font-size: 1.05rem;
+      color: var(--teal-deep);
+      margin-bottom: 12px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .photo-card {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: #e6f0f2;
+      aspect-ratio: 4 / 3;
+      position: relative;
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-caption {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 7px 10px;
+      background: linear-gradient(transparent, rgba(22, 38, 46, 0.82));
+      color: #ffffff;
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+
+    .footer-bar {
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .sign-name { font-weight: 700; color: var(--ink); }
+    .sign-role { font-size: 0.86rem; color: var(--ink-muted); }
+
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .action-btn {
+      border: 1.5px solid var(--teal-deep);
+      background: #ffffff;
+      color: var(--teal-deep);
+      padding: 8px 15px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .action-btn.primary {
+      background: var(--amber-warm);
+      border-color: var(--amber-warm);
